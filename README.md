@@ -34,5 +34,5 @@ Open the relevant course folder or project folder to access its materials.
 
 ## Notes
 
-- Large files may be managed using Git LFS.
+- Large files are managed using Git LFS.
 - Historical and excluded materials have been preserved where applicable.
