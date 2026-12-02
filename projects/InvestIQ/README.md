@@ -34,4 +34,4 @@ Some application components may require API credentials or environment variables
 
 ## Documentation
 
-See `documentation/INVESTIQ_PROJECT_DOCUMENTATION.ipynb` for the detailed project documentation.
+See `documentation/PROJECT_DOCUMENTATION.ipynb` for the detailed project documentation.
