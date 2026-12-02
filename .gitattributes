@@ -1,1 +1,1 @@
-week_03/raw/share_prices.csv filter=lfs diff=lfs merge=lfs -text
+projects/InvestIQ/data/raw/share_prices.csv filter=lfs diff=lfs merge=lfs -text
