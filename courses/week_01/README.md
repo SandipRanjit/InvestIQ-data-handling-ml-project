@@ -1,1 +1,38 @@
-{"nbformat":4,"nbformat_minor":0,"metadata":{"colab":{"provenance":[],"authorship_tag":"ABX9TyM25lEbCLJgBKYSd905HLnn"},"kernelspec":{"name":"python3","display_name":"Python 3"},"language_info":{"name":"python"}},"cells":[{"cell_type":"code","execution_count":null,"metadata":{"colab":{"base_uri":"https://localhost:8080/"},"id":"ixGniNvsuvBV","executionInfo":{"status":"ok","timestamp":1787507236859,"user_tz":-180,"elapsed":13364,"user":{"displayName":"Sandip","userId":"00863314755450287948"}},"outputId":"eadc5a8f-3a60-4819-cba1-a7029a57c6e8"},"outputs":[{"output_type":"stream","name":"stdout","text":["Mounted at /content/drive\n"]}],"source":["from google.colab import drive\n","drive.mount('/content/drive')"]},{"cell_type":"code","source":[],"metadata":{"id":"P7s_JEUazbvj"},"execution_count":null,"outputs":[]},{"cell_type":"markdown","source":["# Week 01\n","\n","# Lab: Deep-Dive into Google Colab\n","\n","## Overview\n","This folder contains all artifacts, template copies, and experimental notebooks from our **Week 01 activity 2**. The primary goal of this week was to understand the structure of a Colab notebook, distinguish cells, and learn basic signs, prefixes and commands, and benchmark initial code performance.\n","\n","---\n","\n","## Directory Contents\n","\n","* **`main_template_week1.ipynb`**: The master notebook containing the skeleton template, verified code for Week 01.\n","* **`benchmark_v2.ipynb`**: Execution testing notebook used to measure execution speeds and system metrics.\n","* **`sandboxes/`**: Isolated member workspace containing individual working copies of the main template:\n","  * `dinal_week1.ipynb`\n","  * `gam_week1.ipynb`\n","  * `olga_week1.ipynb`\n","  * `sandip_week1.ipynb`\n","* **`assets/`**: Local output files, logs, and sample data generated during learning exercises.\n","\n","---\n","\n","## Key Learnings & Activity Summary\n","1. **Colab Execution Modes:** Practiced using standard Python, shell commands (`!`), and IPython magic commands (`%` and `%%`).\n","2. **Subshell Persistence:** Learned that `!` creates temporary processes that do not retain state across lines, whereas `%%bash` maintains a single session.\n","3. **Sandbox Workflow:** Established a no-overwrite rule where members develop independently inside `sandboxes/` before merging verified code into the master notebook.\n","\n","---\n","\n","## Usage Instructions\n","1. Open your assigned notebook inside `sandboxes/` for any new edits or experiments.\n","2. When reviewing another member's work or the master template, follow the following instructions:\n","- **Do not modify** or **run any cells**.\n","- Close the browser tab when done: If Colab pops up a prompt asking **\"Save changes before leaving?\"**, click **Discard** or **Don't Save**.\n","- If possible, use **File > Open in playground mode**."],"metadata":{"id":"1waIM0_Avr8A"}}]}
+# Week 01
+
+# Lab: Deep-Dive into Google Colab
+
+## Overview
+
+This folder contains all artifacts, template copies, and experimental notebooks from our **Week 01 activity 2**. The primary goal of this week was to understand the structure of a Colab notebook, distinguish cells, and learn basic signs, prefixes and commands, and benchmark initial code performance.
+
+---
+
+## Directory Contents
+
+* **`main_template_week1.ipynb`**: The master notebook containing the skeleton template, verified code for Week 01.
+* **`benchmark_v2.ipynb`**: Execution testing notebook used to measure execution speeds and system metrics.
+* **`sandboxes/`**: Isolated member workspace containing individual working copies of the main template:
+  * `dinal_week1.ipynb`
+  * `gam_week1.ipynb`
+  * `olga_week1.ipynb`
+  * `sandip_week1.ipynb`
+* **`assets/`**: Local output files, logs, and sample data generated during learning exercises.
+
+---
+
+## Key Learnings & Activity Summary
+
+1. **Colab Execution Modes:** Practiced using standard Python, shell commands (`!`), and IPython magic commands (`%` and `%%`).
+2. **Subshell Persistence:** Learned that `!` creates temporary processes that do not retain state across lines, whereas `%%bash` maintains a single session.
+3. **Sandbox Workflow:** Established a no-overwrite rule where members develop independently inside `sandboxes/` before merging verified code into the master notebook.
+
+---
+
+## Usage Instructions
+
+1. Open your assigned notebook inside `sandboxes/` for any new edits or experiments.
+2. When reviewing another member's work or the master template, follow these instructions:
+   - **Do not modify** or **run any cells**.
+   - Close the browser tab when done. If Colab pops up a prompt asking **"Save changes before leaving?"**, click **Discard** or **Don't Save**.
+   - If possible, use **File > Open in playground mode**.
