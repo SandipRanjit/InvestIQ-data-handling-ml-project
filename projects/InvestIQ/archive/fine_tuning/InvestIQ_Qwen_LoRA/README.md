@@ -3,205 +3,213 @@ base_model: Qwen/Qwen2.5-1.5B-Instruct
 library_name: peft
 pipeline_tag: text-generation
 tags:
-- base_model:adapter:Qwen/Qwen2.5-1.5B-Instruct
-- lora
-- transformers
+  - lora
+  - peft
+  - transformers
+  - investiq
+  - financial-metrics
 ---
 
-# Model Card for Model ID
+# InvestIQ Fine-Tuned Qwen 1.5B Adapter
 
-<!-- Provide a quick summary of what the model is/does. -->
+## Model Summary
 
+This model is a LoRA fine-tuned adapter based on Qwen2.5-1.5B-Instruct. It was developed as part of a university project at Metropolia University of Applied Sciences, Finland for the InvestIQ AI Investment Analytics Platform.
 
+The fine-tuning process uses a custom dataset containing financial metric definitions to adapt the base language model for financial terminology and metric-related tasks within the InvestIQ project.
+
+This repository contains the fine-tuned adapter rather than a complete standalone base model.
 
 ## Model Details
 
 ### Model Description
 
-<!-- Provide a longer summary of what this model is. -->
+- **Developed by:** Dinal Maha Vidanelage, Olga Chitembo, Sandip Ranjit, Twe He Gam
+- **Model type:** Causal language model with a LoRA adapter
+- **Language:** English
+- **Fine-tuning method:** Low-Rank Adaptation (LoRA)
+- **Base model:** Qwen/Qwen2.5-1.5B-Instruct
+- **PEFT version:** 0.21.0
+- **Task:** Text generation
 
+### Model Sources
 
-
-- **Developed by:** [More Information Needed]
-- **Funded by [optional]:** [More Information Needed]
-- **Shared by [optional]:** [More Information Needed]
-- **Model type:** [More Information Needed]
-- **Language(s) (NLP):** [More Information Needed]
-- **License:** [More Information Needed]
-- **Finetuned from model [optional]:** [More Information Needed]
-
-### Model Sources [optional]
-
-<!-- Provide the basic links for the model. -->
-
-- **Repository:** [More Information Needed]
-- **Paper [optional]:** [More Information Needed]
-- **Demo [optional]:** [More Information Needed]
+- **Base model:** [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
+- **Adapter repository:** Not publicly published
 
 ## Uses
 
-<!-- Address questions around how the model is intended to be used, including the foreseeable users of the model and those affected by the model. -->
-
 ### Direct Use
 
-<!-- This section is for the model use without fine-tuning or plugging into a larger ecosystem/app. -->
+The adapter is intended to be loaded together with its original Qwen2.5-1.5B-Instruct base model.
 
-[More Information Needed]
+It is designed for experimentation with financial terminology and metric-related text generation.
 
-### Downstream Use [optional]
+### Downstream Use
 
-<!-- This section is for the model use when fine-tuned for a task, or when plugged into a larger ecosystem/app -->
+The adapter was developed for integration into the InvestIQ AI Investment Analytics Platform.
 
-[More Information Needed]
+Potential downstream applications include:
+
+- Explaining financial metrics and terminology.
+- Supporting financial-data interpretation workflows.
+- Providing language-model functionality within an investment analytics application.
+
+The model should be treated as an experimental component rather than a validated financial advisory system.
 
 ### Out-of-Scope Use
 
-<!-- This section addresses misuse, malicious use, and uses that the model will not work well for. -->
-
-[More Information Needed]
+- Providing personalized investment recommendations.
+- Making autonomous trading decisions.
+- Predicting guaranteed stock-market returns.
+- Replacing professional financial advice.
+- Making decisions based on incomplete or unverified financial information.
 
 ## Bias, Risks, and Limitations
 
-<!-- This section is meant to convey both technical and sociotechnical limitations. -->
+The model inherits limitations from its base model and fine-tuning dataset.
 
-[More Information Needed]
+Its training dataset is relatively small, containing 158 records. Therefore, its ability to generalize to unfamiliar financial topics and complex financial questions may be limited.
+
+Generated information can be incomplete, inaccurate, or misleading. The model may also produce plausible-sounding but incorrect explanations.
 
 ### Recommendations
 
-<!-- This section is meant to convey recommendations with respect to the bias, risk, and technical limitations. -->
-
-Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations.
+- Verify generated financial information against reliable sources.
+- Do not use the model as the sole basis for investment decisions.
+- Evaluate outputs on questions that were not included in training.
+- Use additional validation before deploying the model in production.
 
 ## How to Get Started with the Model
 
-Use the code below to get started with the model.
+The adapter must be loaded together with its base model.
 
-[More Information Needed]
+```python
+from transformers import AutoTokenizer
+from peft import AutoPeftModelForCausalLM
+
+adapter_path = "projects/InvestIQ/models/fine_tuning/version01/Finetuned_version01/InvestIQ_finetuned_adapter_updated"
+
+tokenizer = AutoTokenizer.from_pretrained(adapter_path)
+
+model = AutoPeftModelForCausalLM.from_pretrained(
+    adapter_path,
+    device_map="auto"
+)
+
+prompt = "Explain the meaning of return on equity."
+
+inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+
+outputs = model.generate(
+    **inputs,
+    max_new_tokens=200
+)
+
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+```
+
+The example is a basic inference illustration. Use the same prompt formatting and chat template as the base model for production evaluation.
 
 ## Training Details
 
 ### Training Data
 
-<!-- This should link to a Dataset Card, perhaps with a short stub of information on what the training data is all about as well as documentation related to data pre-processing or additional filtering. -->
+The updated fine-tuning run used:
 
-[More Information Needed]
+`new_InvestIQ_combined_158_metric_definitions.jsonl`
+
+- **Total records:** 158
+- **Training records:** 134
+- **Validation records:** 24
+- **Split:** 85% training and 15% validation
+- **Random seed:** 42
+
+The dataset contains financial metric definitions prepared for the InvestIQ project.
 
 ### Training Procedure
 
-<!-- This relates heavily to the Technical Specifications. Content here should link to that section when it is relevant to the training procedure. -->
+The base model was fine-tuned using Hugging Face Transformers Trainer and PEFT LoRA.
 
-#### Preprocessing [optional]
+The dataset was split into training and validation subsets before training.
 
-[More Information Needed]
+The training configuration used three epochs, with evaluation and checkpoint saving at the end of each epoch. The best model was loaded at the end of training.
 
+### Preprocessing
 
-#### Training Hyperparameters
+The dataset was loaded from JSONL format and tokenized before training.
 
-- **Training regime:** [More Information Needed] <!--fp32, fp16 mixed precision, bf16 mixed precision, bf16 non-mixed precision, fp16 non-mixed precision, fp8 mixed precision -->
+### Training Hyperparameters
 
-#### Speeds, Sizes, Times [optional]
+| Parameter | Value |
+|---|---|
+| Epochs | 3 |
+| Learning rate | 0.0002 |
+| Training batch size | 2 |
+| Evaluation batch size | 2 |
+| Weight decay | 0.01 |
+| Learning-rate scheduler | Cosine |
+| Precision | FP16 |
+| Evaluation strategy | Every epoch |
+| Checkpoint saving | Every epoch |
+| Random seed | 42 |
 
-<!-- This section provides information about throughput, start/end time, checkpoint size if relevant, etc. -->
+### LoRA Configuration
 
-[More Information Needed]
+| Parameter | Value |
+|---|---|
+| Rank | 16 |
+| Alpha | 32 |
+| Dropout | 0.05 |
+| Bias | none |
+| Task type | CAUSAL_LM |
+| Target modules | q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj |
 
 ## Evaluation
 
-<!-- This section describes the evaluation protocols and provides the results. -->
+### Testing Data, Factors and Metrics
 
-### Testing Data, Factors & Metrics
+The training notebook used a 15% validation split from the updated dataset.
 
-#### Testing Data
+### Metrics
 
-<!-- This should link to a Dataset Card if possible. -->
-
-[More Information Needed]
-
-#### Factors
-
-<!-- These are the things the evaluation is disaggregating by, e.g., subpopulations or domains. -->
-
-[More Information Needed]
-
-#### Metrics
-
-<!-- These are the evaluation metrics being used, ideally with a description of why. -->
-
-[More Information Needed]
+Validation loss was used to monitor model performance and select the best checkpoint.
 
 ### Results
 
-[More Information Needed]
+| Checkpoint | Epoch | Validation loss |
+|---|---:|---:|
+| checkpoint-67 | 1 | 0.7861 |
+| checkpoint-134 | 2 | 0.7311 |
+| checkpoint-201 | 3 | 0.7771 |
 
-#### Summary
+The best validation loss was achieved at checkpoint 134.
 
+### Summary
 
+The validation loss decreased between the first and second epochs, then increased at the third epoch. The training process therefore selected checkpoint 134 as the best checkpoint.
 
-## Model Examination [optional]
+These results describe validation loss only. They do not establish financial reasoning accuracy or real-world investment performance.
 
-<!-- Relevant interpretability work for the model goes here -->
-
-[More Information Needed]
-
-## Environmental Impact
-
-<!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->
-
-Carbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700).
-
-- **Hardware Type:** [More Information Needed]
-- **Hours used:** [More Information Needed]
-- **Cloud Provider:** [More Information Needed]
-- **Compute Region:** [More Information Needed]
-- **Carbon Emitted:** [More Information Needed]
-
-## Technical Specifications [optional]
+## Technical Specifications
 
 ### Model Architecture and Objective
 
-[More Information Needed]
+The adapter uses the Qwen2.5-1.5B-Instruct base model with LoRA-based parameter-efficient fine-tuning.
 
-### Compute Infrastructure
+The task type is causal language modeling (`CAUSAL_LM`).
 
-[More Information Needed]
+### Software
 
-#### Hardware
+- **PEFT:** 0.21.0
+- **Transformers:** 5.22.1
+- **PyTorch:** 2.14.1+cpu
+- **Datasets:** 4.8.5
 
-[More Information Needed]
+### Hardware
 
-#### Software
+- **GPU:** NVIDIA Tesla T4
 
-[More Information Needed]
+## Environmental Impact
 
-## Citation [optional]
-
-<!-- If there is a paper or blog post introducing the model, the APA and Bibtex information for that should go in this section. -->
-
-**BibTeX:**
-
-[More Information Needed]
-
-**APA:**
-
-[More Information Needed]
-
-## Glossary [optional]
-
-<!-- If relevant, include terms and calculations in this section that can help readers understand the model or model card. -->
-
-[More Information Needed]
-
-## More Information [optional]
-
-[More Information Needed]
-
-## Model Card Authors [optional]
-
-[More Information Needed]
-
-## Model Card Contact
-
-[More Information Needed]
-### Framework versions
-
-- PEFT 0.21.0
+The environmental impact has not been measured. Hardware usage and training duration should be recorded before estimating emissions.
