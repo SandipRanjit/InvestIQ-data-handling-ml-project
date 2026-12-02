@@ -1,5 +1,3 @@
-
-
 # InvestIQ — AI Investment Analytics Platform
 
 ## 1. Project Overview
@@ -139,7 +137,8 @@ flowchart TD
     B --> C[Generate Embeddings]
     C --> D[(ChromaDB Vector Store)]
 
-    Q[User Question] --> E[Retrieve Candidate Chunks]
+    Q[User Question] --> Q1[Embed Question]
+    Q1 --> E[Retrieve Candidate Chunks]
     D --> E
     E --> F[Cross-Encoder Reranking]
     F --> G[Relevant Context]
